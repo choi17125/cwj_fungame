@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카드 던전</title>
+  <link rel="stylesheet" href="style.css" />
+  <script async
+
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-내아이디"
+
+    crossorigin="anonymous">
+
+  </script>
+</head>
+<body>
+  
+  <main class="app">
+    <header class="top">
+      <div>
+        <p>CARD DUNGEON</p>
+        <h1>카드 던전</h1>
+      </div>
+      <button id="menuBtn" class="sub hidden">메뉴</button>
+    </header>
+
+    <section id="menuScreen" class="screen active">
+      <div class="hero">
+        <h2>카드로 싸우는 던전 RPG ⚔️</h2>
+        <p>상점에서 카드를 사고, 직업을 고른 뒤 몬스터와 싸워라!</p>
+
+        <input id="playerNameInput" placeholder="이름 입력" maxlength="10" />
+        <p id="menuWalletText" class="wallet-text">현재 보유: 금 0개 / 은 0개</p>
+
+        <div class="btns">
+          <button id="startBtn" class="main">게임 시작</button>
+          <button id="menuShopBtn" class="sub">상점</button>
+          <button id="codeBtn" class="sub">친구 코드</button>
+          <button id="rankBtn" class="sub">랭킹</button>
+          <button id="helpBtn" class="sub">설명</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="codeScreen" class="screen">
+      <div class="panel">
+        <h2>일회용 친구 코드 🎁</h2>
+        <p>
+          먼저 <b>내 일회용 코드</b>를 친구에게 알려주세요.
+          친구는 그 코드를 입력해서 나에게 보낼 금을 잠근 뒤, 지급 코드를 만들어 줍니다.
+        </p>
+        <p class="notice">
+          HTML/CSS/JS만 쓰는 GitHub Pages 버전이라 친구 컴퓨터의 금을 바로 바꾸는 서버 기능은 없습니다.
+          그래서 <b>내 코드 → 친구가 지급 코드 생성 → 내가 지급 코드 사용</b> 순서로 작동합니다.
+        </p>
+
+        <div class="code-grid">
+          <div class="code-card">
+            <h3>1. 내 일회용 코드</h3>
+            <p>이 코드를 친구에게 보내세요. 코드는 1234-5678 같은 숫자 형식이고, 한 번 금을 받으면 새 코드로 바뀝니다.</p>
+            <textarea id="myCodeOutput" readonly placeholder="내 코드가 여기에 나옵니다"></textarea>
+            <div class="btns">
+              <button id="createMyCodeBtn" class="main">내 코드 새로 만들기</button>
+              <button id="copyMyCodeBtn" class="sub">내 코드 복사</button>
+            </div>
+          </div>
+
+          <div class="code-card">
+            <h3>2. 친구에게 금 보내기</h3>
+            <p id="giftMoneyText">현재 보유: 금 0개 / 은 0개</p>
+            <input id="friendCodeInput" placeholder="친구의 내 코드 입력: 1234-5678" />
+            <input id="giftAmountInput" type="number" min="1" max="999" placeholder="보낼 금 개수" />
+            <div class="btns">
+              <button id="createFriendGiftBtn" class="main">친구용 지급 코드 만들기</button>
+              <button id="copyFriendGiftBtn" class="sub">지급 코드 복사</button>
+            </div>
+            <textarea id="giftCodeOutput" readonly placeholder="친구에게 보낼 지급 코드가 나옵니다: 1234-5678"></textarea>
+          </div>
+
+          <div class="code-card wide-code-card">
+            <h3>3. 친구가 준 지급 코드 사용하기</h3>
+            <p>친구가 만든 지급 코드를 여기에 넣으면 내 금이 올라갑니다.</p>
+            <input id="redeemCodeInput" placeholder="친구가 준 지급 코드 입력: 1234-5678" />
+            <div class="btns">
+              <button id="redeemGiftCodeBtn" class="main">지급 코드 사용하기</button>
+            </div>
+            <p id="codeMessage" class="code-message"></p>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button id="backFromCodeBtn" class="sub">메뉴로</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="helpScreen" class="screen">
+      <div class="panel">
+        <h2>게임 설명 📜</h2>
+        <p>카드를 사용해 몬스터와 싸우는 게임입니다.</p>
+        <ul>
+          <li>메뉴 상점에서 카드 구매 가능</li>
+          <li>처음 상점에 들어가면 금 100개 / 은 10개 지급</li>
+          <li>새로 뽑기에는 은 1개 필요</li>
+          <li>금 1개는 은 5개로 자동 교환</li>
+          <li>상대 턴에는 카드 클릭 불가</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="jobScreen" class="screen">
+      <div class="panel">
+        <h2>직업 선택</h2>
+
+        <div class="job-grid">
+          <button class="job" data-job="warrior">
+            <span>🛡️</span>
+            <h3>전사</h3>
+            <p>체력 170 / 공격 +6</p>
+          </button>
+
+          <button class="job" data-job="mage">
+            <span>🔥</span>
+            <h3>마법사</h3>
+            <p>체력 130 / 번개 +18</p>
+          </button>
+
+          <button class="job" data-job="rogue">
+            <span>🗡️</span>
+            <h3>해적</h3>
+            <p>체력 142 / 공격 +10 & 점수 1.25배</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="battleScreen" class="screen">
+      <div class="battle">
+        <div class="box player-box">
+          <h2 id="playerTitle">플레이어</h2>
+          <div class="avatar" id="playerAvatar">🧑</div>
+
+          <p id="playerHpText">HP 100/100</p>
+          <div class="bar">
+            <div id="playerHpBar" class="hp player-hp"></div>
+          </div>
+
+          <p id="moneyText">금 0개 / 은 0개</p>
+          <p id="scoreText">점수 0</p>
+          <p id="playerShieldTag">방패 없음</p>
+          <p id="playerPoisonTag">독 없음</p>
+        </div>
+
+        <div class="vs-box">
+          <h2>VS</h2>
+          <p id="floorText">1층</p>
+          <p id="turnText">내 턴</p>
+        </div>
+
+        <div class="box enemy-box">
+          <h2 id="monsterName">슬라임</h2>
+          <div class="avatar" id="monsterEmoji">🟢</div>
+
+          <p id="monsterHpText">HP 70/70</p>
+          <div class="bar">
+            <div id="monsterHpBar" class="hp enemy-hp"></div>
+          </div>
+
+          <p id="enemyAttackText">공격력 10</p>
+          <p id="enemyGoldText">보상 금 20개</p>
+          <p id="enemyShieldTag">방어 없음</p>
+          <p id="enemyPoisonTag">독 없음</p>
+        </div>
+      </div>
+
+      <div class="game-area">
+        <div class="cards-box">
+          <div class="row-title">
+            <h2>카드 선택</h2>
+            <button id="drawBtn" class="sub">새로 뽑기 - 은 1개</button>
+          </div>
+
+          <div id="cardArea" class="cards"></div>
+
+          <div class="btns center">
+            <button id="shopBtn" class="sub hidden">상점 가기</button>
+            <button id="nextBtn" class="main hidden">다음 층</button>
+          </div>
+        </div>
+
+        <div class="log-box">
+          <div class="row-title">
+            <h2>전투 기록</h2>
+            <button id="clearLogBtn" class="sub small">정리</button>
+          </div>
+          <div id="logList" class="logs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shopScreen" class="screen">
+      <div class="panel">
+        <h2>카드 상점 🏪</h2>
+        <p id="shopMoneyText">현재 보유: 금 0개 / 은 0개</p>
+
+        <div id="shopArea" class="shop-grid"></div>
+
+        <button id="leaveShopBtn" class="main">돌아가기</button>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <div class="panel center">
+        <h2 id="endTitle">게임 종료</h2>
+        <p id="endResult"></p>
+
+        <button id="saveRankBtn" class="main">랭킹 저장</button>
+        <button id="restartBtn" class="sub">처음으로</button>
+      </div>
+    </section>
+
+    <section id="rankScreen" class="screen">
+      <div class="panel">
+        <h2>랭킹 🏆</h2>
+        <div id="rankList"></div>
+        <button id="clearRankBtn" class="danger">랭킹 초기화</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
